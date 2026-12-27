@@ -669,7 +669,7 @@ function startPlacement(){const items=PLACE.map(([es_,u])=>{const s=pairsOf(U[u]
 function noHearts(){const mins=Math.ceil((HEART_MS-(Date.now()-P.heartsAt))/60000);
   ask('Te quedaste sin vidas','Recuperas una vida cada 30 minutos (la próxima en '+mins+' min). También ganas una vida al terminar un repaso.','Hacer un repaso',()=>{const pool=P.mistakes.length?P.mistakes.slice(-8):pick(allS().slice(0,(curUnit()+1)*8),8);startReview(pool)},false,'Esperar',()=>{if(L&&!L.review)closeLesson()})}
 function openLesson(){const ov=$('ov');ov.classList.remove('hide');document.body.style.overflow='hidden';
-  ov.innerHTML=`<div class="ovh"><button class="x" id="lx" aria-label="Salir de la lección">${I.x}</button><div class="prog"><i id="lprog"></i></div><div class="stat hp" id="lhp"></div></div><div class="ovb" id="lb"></div><div class="foot" id="lf"></div>`;
+  ov.innerHTML=`<div class="ovh"><button class="x" id="lx" aria-label="Salir de la lección">${I.x}</button><div class="prog"><i id="lprog"></i></div><div class="stat hp" id="lhp"></div></div><div class="ovb notranslate" id="lb" translate="no"></div><div class="foot" id="lf"></div>`;
   $('lx').onclick=()=>ask('¿Salir de la lección?','Vas a perder lo que llevas de esta lección.','Salir',closeLesson,true,'Seguir');
   showEx()}
 function closeLesson(){stopListen();$('ov').classList.add('hide');$('ov').innerHTML='';document.body.style.overflow='';L=null;render()}
@@ -806,7 +806,7 @@ function openChat(id,node){const sc=SC[id];C={id,sc,node,h:[{me:false,t:sc.open[
   drawMsg(C.h[0]);say(sc.open[0])}
 function closeChat(){stopListen();C=null;$('ov').classList.add('hide');$('ov').innerHTML='';document.body.style.overflow='';render()}
 function drawMsg(m){const box=$('msgs');if(!box)return;const d=document.createElement('div');d.className='m'+(m.me?' me':'');
-  const b=document.createElement('div');b.className='b';const t=document.createElement('span');t.textContent=m.t;b.appendChild(t);
+  const b=document.createElement('div');b.className='b';const t=document.createElement('span');t.textContent=m.t;t.setAttribute('translate','no');t.className='notranslate';b.appendChild(t);
   if(!m.me){const tr=document.createElement('span');tr.className='tr hide';tr.textContent=m.en||'';b.appendChild(tr);
     const a=document.createElement('div');a.className='acts';
     const s1=document.createElement('button');s1.textContent='Escuchar';s1.onclick=()=>say(m.t);
@@ -1013,10 +1013,10 @@ function openScene(id,act){const sc=SCN.list.find(s=>s.id===id);if(!sc)return;st
    <g transform="translate(60 80)" id="chA">${charSVG(sc.a)}</g><g transform="translate(540 80) scale(-1 1)" id="chB">${charSVG(sc.b)}</g>
    <g class="tag" id="tagA"><rect x="95" y="304" width="130" height="30" rx="15"/><text x="160" y="325" text-anchor="middle">${esc((SCN.cast[sc.a]||{}).n||'')}</text></g>
    <g class="tag" id="tagB"><rect x="375" y="304" width="130" height="30" rx="15"/><text x="440" y="325" text-anchor="middle">${esc((SCN.cast[sc.b]||{}).n||'')}</text></g></svg></div>
-   <div class="cap" id="cap" aria-live="polite"></div>
+   <div class="cap notranslate" id="cap" translate="no" lang="es" aria-live="polite"></div>
    <div class="sctl"><button class="ib" id="sPrev" aria-label="Línea anterior">${I.prev}</button><button class="ib big" id="sPlay" aria-label="Reproducir">${I.play}</button><button class="ib" id="sNext" aria-label="Línea siguiente">${I.next}</button><button class="ib" id="sRe" aria-label="Desde el principio">${I.replay}</button></div>
    <div class="seg" style="margin:6px 0 14px"><button id="sEn" aria-pressed="${S.en}">Inglés</button><button id="sSlow" aria-pressed="${S.slow}">Lento</button><button id="sAct" aria-pressed="${S.act}">Actúa como ${esc((SCN.cast[sc.a]||{}).n||'')}</button></div>
-   <div class="list" id="sList"></div><div id="sEnd"></div></div>`;
+   <div class="list notranslate" id="sList" translate="no" lang="es"></div><div id="sEnd"></div></div>`;
   $('sx').onclick=closeScene;
   $('sPlay').onclick=()=>{if(S.playing){pauseScene()}else{if(S.i>=sc.lines.length)S.i=0;playScene()}};
   $('sPrev').onclick=()=>{pauseScene();S.i=Math.max(0,S.i-1);drawLine();playScene(true)};
