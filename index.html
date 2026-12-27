@@ -1011,8 +1011,8 @@ function openScene(id,act){const sc=SCN.list.find(s=>s.id===id);if(!sc)return;st
   ov.innerHTML=`<div class="ovh"><button class="x" id="sx" aria-label="Salir">${I.x}</button><b style="font:700 19px var(--disp);flex:1">${esc(sc.n)}</b></div>
   <div class="ovb"><div class="stage"><svg viewBox="0 0 600 340" role="img" aria-label="${esc(sc.n)}">${bgSVG(sc.bg)}
    <g transform="translate(60 80)" id="chA">${charSVG(sc.a)}</g><g transform="translate(540 80) scale(-1 1)" id="chB">${charSVG(sc.b)}</g>
-   <g class="tag" id="tagA"><rect x="95" y="40" width="130" height="30" rx="15"/><text x="160" y="61" text-anchor="middle">${esc((SCN.cast[sc.a]||{}).n||'')}</text></g>
-   <g class="tag" id="tagB"><rect x="375" y="40" width="130" height="30" rx="15"/><text x="440" y="61" text-anchor="middle">${esc((SCN.cast[sc.b]||{}).n||'')}</text></g></svg></div>
+   <g class="tag" id="tagA"><rect x="95" y="304" width="130" height="30" rx="15"/><text x="160" y="325" text-anchor="middle">${esc((SCN.cast[sc.a]||{}).n||'')}</text></g>
+   <g class="tag" id="tagB"><rect x="375" y="304" width="130" height="30" rx="15"/><text x="440" y="325" text-anchor="middle">${esc((SCN.cast[sc.b]||{}).n||'')}</text></g></svg></div>
    <div class="cap" id="cap" aria-live="polite"></div>
    <div class="sctl"><button class="ib" id="sPrev" aria-label="Línea anterior">${I.prev}</button><button class="ib big" id="sPlay" aria-label="Reproducir">${I.play}</button><button class="ib" id="sNext" aria-label="Línea siguiente">${I.next}</button><button class="ib" id="sRe" aria-label="Desde el principio">${I.replay}</button></div>
    <div class="seg" style="margin:6px 0 14px"><button id="sEn" aria-pressed="${S.en}">Inglés</button><button id="sSlow" aria-pressed="${S.slow}">Lento</button><button id="sAct" aria-pressed="${S.act}">Actúa como ${esc((SCN.cast[sc.a]||{}).n||'')}</button></div>
