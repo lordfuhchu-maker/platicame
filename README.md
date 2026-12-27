@@ -4,10 +4,14 @@ A Spanish learning app for practical Mexican Spanish. It installs on a phone or 
 
 ## What's inside
 
-- **Lesson path:** 10 units from beginner to intermediate (A1 to B1): greetings, café, numbers and time, market, transport, work, past tense, plans, opinions, solving problems. Each unit has 3 short lessons and a role-play chat.
+- **Lesson path:** 22 units from beginner to upper intermediate (A1 to B2): greetings, café, numbers and time, market, transport, work, past tense, plans, opinions, solving problems. Each unit has 3 short lessons and a role-play chat.
 - **Exercises:** match pairs, word and sentence choice, word tiles, fill in the blank, listen and pick, listen and type, and speak out loud.
 - **Game parts:** XP, a daily goal, a streak, 5 lives that refill (one every 30 minutes), a review of your mistakes, and a placement test.
 - **AI conversation partner:** role-play scenes (taquería, tianguis, taxi, a daily stand-up at work, calling the landlord, and more). It answers in Mexican Spanish at your level, corrects your last message gently, offers hints, and gives a summary with a score at the end.
+- **Exam tab:** practice for Mexico's naturalisation exams (history and culture, civics, traditions, Spanish), with explanations and a timed mock test. Practice questions, not the official ones.
+- **Animated scenes:** short cartoon conversations with spoken lines, highlighted captions, English toggle, slow mode and an act-it-out mode.
+- **Daily plan and spaced review:** a 5-step plan each day and review cards that come back right before you'd forget them.
+- **English words in chat:** say or type a word in English and your partner gives the Spanish and saves it for review.
 - **Works offline:** lessons work without internet once the app has loaded once. The conversation partner needs internet.
 
 ## Put it on GitHub Pages
@@ -51,6 +55,7 @@ If you'd rather keep the key on a server:
 | `index.html` | The whole app: content, lessons, chat, settings |
 | `manifest.webmanifest`, `icons/` | Lets phones install it as an app |
 | `sw.js` | Keeps the app working offline |
+| `data/units.js`, `data/scenes.js`, `data/exam.js` | Extra units, the animated scenes and the exam questions |
 | `vendor/anthropic-sdk.js` | Anthropic's official TypeScript SDK (v1.22.0), bundled for the browser |
 | `.github/workflows/pages.yml` | Publishes to GitHub Pages on every push |
 | `api/chat.js`, `package.json` | Only for the optional Vercel setup |
