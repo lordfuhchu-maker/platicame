@@ -1,7 +1,8 @@
 // Platícame service worker: keeps the app shell offline. Calls to the Claude API are never cached.
-const CACHE = 'platicame-v1';
+const CACHE = 'platicame-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './vendor/anthropic-sdk.js',
+  './data/units.js', './data/scenes.js', './data/exam.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
