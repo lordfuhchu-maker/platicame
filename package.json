@@ -1,0 +1,7 @@
+{
+  "name": "platicame",
+  "private": true,
+  "description": "Only needed if you move Platícame to Vercel (api/chat.js). GitHub Pages does not use it.",
+  "type": "module",
+  "dependencies": { "@anthropic-ai/sdk": "1.22.0" }
+}
